@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#083B8F">
+  <meta name="description" content="A bilingual guide for international guests to exchange foreign currency and withdraw RMB at Hua Xia Bank, Changsha Kaifu Sub-branch.">
+  <title>Foreign Currency Exchange &amp; Cash Guide | 长沙外宾外币兑换与取现指南</title>
+  <style>
+    :root {
+      --hx-red: #C8102E;
+      --hx-red-dark: #9E0B22;
+      --hx-red-soft: #FEF2F2;
+      --hx-red-border: #FECACA;
+      --navy: #0F172A;
+      --event-blue: #083B8F;
+      --event-blue-deep: #052864;
+      --event-blue-soft: #EFF6FF;
+      --event-blue-border: #BFDBFE;
+      --cyan: #16B8D4;
+      --green: #16A34A;
+      --orange: #F59E0B;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --success: #059669;
+      --warning-bg: #FFFBEB;
+      --warning-line: #F59E0B;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: #CBD5E1;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body.modal-open,
+    body.drawer-open {
+      overflow: hidden;
+    }
+    body[data-lang="en"] .cn {
+      display: none !important;
+    }
+
+    button, a, input, summary { font: inherit; }
+    button, a, summary { touch-action: manipulation; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+
+    /* Page Container */
+    .page-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 0 44px rgba(15, 23, 42, 0.16);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+
+    /* Sticky Top Bar: Left ☰ Menu + Right EN/中英 Switch */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(5, 40, 100, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .menu-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: #FFFFFF;
+      color: var(--event-blue-deep);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .menu-trigger:active {
+      transform: scale(0.97);
+    }
+    .menu-trigger-icon {
+      font-size: 17px;
+      line-height: 1;
+      color: var(--hx-red);
+    }
+    .topbar-event {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      pointer-events: none;
+    }
+    .topbar-event strong {
+      color: #FDE68A;
+      font-size: 11px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      flex-shrink: 0;
+    }
+    .lang-switch button {
+      height: 30px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .lang-switch button[aria-pressed="true"] {
+      background: #FFFFFF;
+      color: var(--event-blue-deep);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Left Slide-out Drawer (Xiaohongshu-style 82% width, max 340px) */
+    .drawer-root {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+    }
+    .drawer-root.open {
+      pointer-events: auto;
+    }
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      opacity: 0;
+      transition: opacity 0.26s ease;
+    }
+    .drawer-root.open .drawer-backdrop {
+      opacity: 1;
+    }
+    .drawer-panel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 82vw;
+      max-width: 340px;
+      background: #FFFFFF;
+      box-shadow: 12px 0 36px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-102%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .drawer-root.open .drawer-panel {
+      transform: translateX(0);
+    }
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 16px 14px;
+      background: linear-gradient(135deg, var(--event-blue-deep), var(--event-blue));
+      color: #FFFFFF;
+    }
+    .drawer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .drawer-brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93C5FD;
+    }
+    .drawer-brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 22px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drawer-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      color: var(--text);
+      text-align: left;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .drawer-item:hover,
+    .drawer-item:active {
+      background: #F8FAFC;
+    }
+    .drawer-item.active {
+      background: var(--event-blue-soft);
+      border-color: var(--event-blue-border);
+    }
+    .drawer-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #F1F5F9;
+      color: var(--event-blue);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drawer-item.active .drawer-num {
+      background: var(--event-blue);
+      color: #FFFFFF;
+    }
+    .drawer-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .drawer-copy strong {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .drawer-copy span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .drawer-footer {
+      padding: 12px;
+      border-top: 1px solid var(--line);
+      background: #F8FAFC;
+    }
+    .drawer-contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--hx-red-soft);
+      border: 1.5px solid var(--hx-red-border);
+      color: var(--hx-red-dark);
+    }
+    .drawer-contact-link.active {
+      background: var(--hx-red);
+      border-color: var(--hx-red);
+      color: #FFFFFF;
+    }
+    .drawer-contact-link.active .drawer-contact-sub {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .drawer-contact-main {
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-contact-main strong {
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .drawer-contact-sub {
+      font-size: 12px;
+      color: var(--hx-red);
+      font-weight: 600;
+    }
+
+    /* Section 00: Full-Screen First-Fold Quick Guide (#topGuide) */
+    .hero-screen {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: calc(100dvh - 74px - env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 16px 20px;
+      color: #FFFFFF;
+      background:
+        radial-gradient(circle at 90% 8%, rgba(22, 184, 212, 0.32), transparent 34%),
+        linear-gradient(155deg, var(--event-blue-deep) 0%, var(--event-blue) 52%, #0A4EA6 100%);
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 12px 28px rgba(5, 40, 100, 0.18);
+    }
+    .hero-waves {
+      position: absolute;
+      z-index: -1;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 82px;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    /* Hero Header & Branch Spotlight */
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hero-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #E0F2FE;
+    }
+    .hero-page-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #BAE6FD;
+      line-height: 1.3;
+    }
+
+    /* Branch Main Spotlight Card inside Hero */
+    .branch-spotlight {
+      padding: 14px 15px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .branch-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .branch-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #FDE68A;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .status-badge.open {
+      background: rgba(6, 95, 70, 0.92);
+      border: 1px solid #34D399;
+      color: #ECFDF5;
+    }
+    .status-badge.closed {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid rgba(248, 250, 252, 0.35);
+      color: #F8FAFC;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F59E0B;
+    }
+    .status-badge.open .status-dot {
+      background: #34D399;
+      box-shadow: 0 0 8px #34D399;
+    }
+    .branch-name-main {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+    .branch-name-cn {
+      margin: 3px 0 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #FDE68A;
+    }
+    .landmark-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .landmark-text {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.95);
+    }
+    .landmark-text .cn {
+      display: block;
+      color: #E2E8F0;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .photos-jump {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--event-blue-deep);
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Action Groups inside First Fold */
+    .action-group {
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #BAE6FD;
+    }
+    .btn-primary-red {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, var(--hx-red) 0%, #A80B24 100%);
+      color: #FFFFFF;
+      font-weight: 800;
+      text-align: left;
+      box-shadow: 0 6px 16px rgba(200, 16, 46, 0.35);
+    }
+    .btn-copy-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .btn-copy-left svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .btn-text-stack {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .btn-text-stack strong {
+      font-size: 14.5px;
+      line-height: 1.25;
+    }
+    .btn-text-stack small {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 2px;
+    }
+    .badge-best {
+      flex-shrink: 0;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #FEF08A;
+      color: #713F12;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+    }
+    .sub-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-sub-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .btn-sub-glass svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .btn-taxi-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #FDE68A;
+      background: linear-gradient(135deg, #FEF9C3 0%, #FDE047 100%);
+      color: #0F172A;
+      font-size: 14px;
+      font-weight: 900;
+      text-align: left;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+    .btn-didi-copy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Full Guide Scroll CTA at bottom of First Fold */
+    .scroll-guide-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--event-blue-deep);
+      font-size: 13.5px;
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Main Content Cards (01 to 05 + Contact) */
+    main {
+      padding: 14px 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .content-card {
+      scroll-margin-top: 68px;
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 14px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-number {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--event-blue);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .section-heading p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Unified 42-44px Button-Style Expander Bar */
+    details.detail-expander {
+      margin-top: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    details.detail-expander > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 43px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--event-blue-soft);
+      border: 1.5px solid var(--event-blue-border);
+      color: var(--event-blue-deep);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+    details.detail-expander > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.detail-expander > summary:hover {
+      background: #DBEAFE;
+    }
+    .expander-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .expander-sign {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--event-blue);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .expander-sign::before {
+      content: "＋";
+    }
+    details.detail-expander[open] .expander-sign::before {
+      content: "－";
+    }
+    .expander-label-open {
+      display: none;
+    }
+    details.detail-expander[open] .expander-label-closed {
+      display: none;
+    }
+    details.detail-expander[open] .expander-label-open {
+      display: inline;
+    }
+    .expander-arrow {
+      font-size: 15px;
+      font-weight: 900;
+      transition: transform 0.2s ease;
+    }
+    details.detail-expander[open] .expander-arrow {
+      transform: rotate(180deg);
+    }
+    .expander-body {
+      margin-top: 8px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .expander-body p {
+      margin: 0 0 8px;
+    }
+    .expander-body p:last-child {
+      margin-bottom: 0;
+    }
+    .expander-body ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .expander-body li {
+      margin-bottom: 6px;
+    }
+    .expander-body li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Section 01: Hours, Quota & Currencies */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .hero-stat-box {
+      padding: 14px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+      border: 1.5px solid #BFDBFE;
+    }
+    .stat-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .stat-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--event-blue);
+    }
+    .stat-big-time {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    .stat-sub {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+    .quota-spotlight {
+      padding: 13px 14px;
+      border-radius: 15px;
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+    }
+    .quota-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #B45309;
+      letter-spacing: 0.04em;
+    }
+    .quota-big {
+      margin: 3px 0 2px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #78350F;
+    }
+    .quota-cn {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #92400E;
+    }
+    .arrive-pill {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .currency-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .currency-card {
+      padding: 10px 8px;
+      border-radius: 13px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .currency-flag {
+      font-size: 22px;
+      line-height: 1;
+    }
+    .currency-card strong {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .currency-card span {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    /* Section 02: Before You Go (Checklist) */
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--event-blue), var(--success));
+      transition: width 0.25s ease;
+    }
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px;
+      border-radius: 15px;
+      background: #F8FAFC;
+      border: 1.5px solid var(--line);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .check-item.priority-must {
+      background: #FFF5F5;
+      border: 2px solid var(--hx-red);
+      box-shadow: 0 4px 14px rgba(200, 16, 46, 0.08);
+    }
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 20px;
+      height: 20px;
+      accent-color: var(--success);
+      flex-shrink: 0;
+    }
+    .check-copy {
+      flex: 1;
+      min-width: 0;
+    }
+    .check-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .check-copy strong {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .must-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--hx-red);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+    .check-short {
+      margin: 4px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .check-item.priority-must .check-short {
+      color: #991B1B;
+      font-weight: 700;
+    }
+
+    /* Section 03: Counter Process */
+    .staff-button {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 0;
+      background: linear-gradient(135deg, var(--hx-red) 0%, var(--hx-red-dark) 100%);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(200, 16, 46, 0.28);
+      margin-bottom: 14px;
+    }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--event-blue);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .step-content h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .step-content p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .memo-alert {
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--warning-bg);
+      border: 2px solid var(--warning-line);
+      color: #78350F;
+    }
+    .memo-alert strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 900;
+      color: #92400E;
+      margin-bottom: 4px;
+    }
+    .memo-alert p {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* Section 04: ATM Withdrawal (Unified White Card!) */
+    .atm-spotlight {
+      padding: 14px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
+      border: 1.5px solid #BFDBFE;
+      margin-bottom: 12px;
+    }
+    .atm-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .atm-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--event-blue);
+    }
+    .badge-247 {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--event-blue);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .atm-limit-big {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--event-blue-deep);
+      line-height: 1.2;
+    }
+    .atm-limit-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .card-brands {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 900;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      color: var(--navy);
+    }
+    .brand-unionpay {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+      color: #1E3A8A;
+    }
+    .brand-visa {
+      background: #F8FAFC;
+      border-color: #CBD5E1;
+      color: #1D4ED8;
+      font-style: italic;
+    }
+    .mc-circles {
+      display: inline-block;
+      width: 18px;
+      height: 12px;
+      background:
+        radial-gradient(circle at 6px 6px, #EB001B 5.5px, transparent 6px),
+        radial-gradient(circle at 12px 6px, #F79E1B 5.5px, transparent 6px);
+    }
+    .atm-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .atm-tag-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Section 05: Photos & Landmarks (3 Vertical Full-Width Cards) */
+    .gallery-vertical {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .photo-card {
+      margin: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+    }
+    .photo-frame {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #0F172A;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    .photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .photo-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #083B8F 0%, #0F56B3 55%, #16B8D4 100%);
+    }
+    .fallback-inner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      max-width: 360px;
+    }
+    .fallback-inner svg {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+    .fallback-copy strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 900;
+      margin-bottom: 3px;
+    }
+    .fallback-copy small {
+      display: block;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.4;
+    }
+    .photo-caption {
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      background: #FFFFFF;
+    }
+    .photo-caption strong {
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .photo-caption span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Section Contact: Contact & Assistance */
+    .contact-person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--event-blue), var(--hx-red));
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-person strong {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .contact-person span {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .contact-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      text-align: left;
+    }
+    .contact-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #EFF6FF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .contact-copy small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .contact-copy strong {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .contact-arrow {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .page-footer {
+      padding: 18px 20px 8px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Sticky Bottom Bar (3-Button Bar: Red Call / Blue WeChat / Green WhatsApp) */
+    .sticky-bar {
+      position: fixed;
+      z-index: 100;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.1);
+    }
+    .sticky-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 46px;
+      border-radius: 12px;
+      border: 0;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: left;
+      color: #FFFFFF;
+    }
+    .sticky-action.call {
+      background: var(--hx-red);
+    }
+    .sticky-action.wechat {
+      background: var(--event-blue);
+    }
+    .sticky-action.whatsapp {
+      background: #15803D;
+    }
+
+    /* Modals (Driver Card, Staff Card, Lightbox) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+    }
+    .modal-panel {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 24px;
+      background: #FFFFFF;
+      padding: 24px 20px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: #F1F5F9;
+      color: var(--navy);
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .flashcard-kicker {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #FEF2F2;
+      color: var(--hx-red);
+      font-size: 11.5px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .flashcard h2 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+    .flash-address {
+      margin: 0 0 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #FFFBEB;
+      border: 2px solid #F59E0B;
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.4;
+      color: #78350F;
+    }
+    .staff-ticket {
+      margin: 12px 0;
+      padding: 14px;
+      border-radius: 14px;
+      background: #EFF6FF;
+      border: 2px solid var(--event-blue);
+      font-size: 20px;
+      font-weight: 900;
+      text-align: center;
+      color: var(--event-blue-deep);
+    }
+    .flash-note {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .lightbox-panel {
+      max-width: 460px;
+      padding: 14px;
+    }
+    .lightbox-media {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0F172A;
+      min-height: 200px;
+    }
+    .lightbox-caption {
+      margin: 10px 0 2px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--navy);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      z-index: 250;
+      left: 50%;
+      bottom: calc(78px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 560px) {
+      body { padding: 20px 0; }
+      .page-shell { border-radius: 28px; overflow: clip; }
+      .sticky-bar { bottom: 12px; border-radius: 16px; border: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body data-lang="bilingual">
+  <div class="page-shell">
+    <!-- Sticky Top Bar: Left ☰ Menu + Right EN / 中英 Switch -->
+    <header class="topbar">
+      <button type="button" class="menu-trigger" id="drawerOpenBtn" aria-label="Open directory menu / 打开目录菜单" aria-expanded="false" aria-controls="sideDrawer">
+        <span class="menu-trigger-icon" aria-hidden="true">☰</span>
+        <span>Menu <span class="cn">目录</span></span>
+      </button>
+
+      <div class="topbar-event" aria-hidden="true">
+        <strong>INT'L GUESTS</strong>
+        <span>CHANGSHA FX GUIDE</span>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language switch / 语言切换">
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang-set="bilingual" aria-pressed="true">中英</button>
+      </div>
+    </header>
+
+    <!-- 00: First-Fold Full-Screen Quick Guide (#topGuide) -->
+    <section class="hero-screen" id="topGuide" aria-label="Quick Guide &amp; Navigation">
+      <svg class="hero-waves" viewBox="0 0 480 94" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 61 C90 20 146 76 236 55 C326 34 390 27 480 55 L480 94 L0 94 Z" fill="#11A9D0" opacity="0.55"/>
+        <path d="M0 75 C105 55 152 94 259 74 C355 57 418 66 480 79 L480 94 L0 94 Z" fill="#F59E0B" opacity="0.75"/>
+      </svg>
+
+      <div class="hero-top">
+        <div class="hero-title-bar">
+          <p class="eyebrow">🌍 Foreign Currency &amp; ATM Guide <span class="cn">· 外宾兑换与取现</span></p>
+        </div>
+
+        <!-- Branch Spotlight -->
+        <div class="branch-spotlight">
+          <div class="branch-status-row">
+            <span class="branch-tag">Nearest Branch <span class="cn">· 最近网点</span></span>
+            <div class="status-badge closed" id="openStatus" role="status" aria-live="polite">
+              <span class="status-dot"></span>
+              <span class="status-text" id="statusText">Checking Beijing time…</span>
+            </div>
+          </div>
+
+          <h1 class="branch-name-main">Hua Xia Bank (Changsha Kaifu Sub-branch)</h1>
+          <p class="branch-name-cn cn">华夏银行长沙开福支行</p>
+
+          <!-- One-sentence core landmark + Photos jump link -->
+          <div class="landmark-bar">
+            <p class="landmark-text">
+              📍 Shop 5–9, 1/F, Conference Center, Bldg 1, Zone A3
+              <span class="cn">A3区1栋会议中心一楼 5–9号铺（湘江北路三段1500号）</span>
+            </p>
+            <a class="photos-jump" href="#secPhotos">📸 Photos <span class="cn">/ 实景图</span> →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 1: Map Navigation -->
+      <div class="action-group" role="region" aria-label="Map Navigation / 地图导航组">
+        <div class="group-header">
+          <span>🗺️ Map Navigation <span class="cn">/ 地图导航</span></span>
+          <span>GPS Direct</span>
+        </div>
+
+        <a class="btn-primary-red" href="https://uri.amap.com/search?keyword=%E5%8D%8E%E5%A4%8F%E9%93%B6%E8%A1%8C(%E9%95%BF%E6%B2%99%E5%BC%80%E7%A6%8F%E6%94%AF%E8%A1%8C)&amp;city=430100&amp;callnative=1" target="_blank" rel="noopener noreferrer">
+          <span class="btn-copy-left">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 22s7-6.1 7-13A7 7 0 0 0 5 9c0 6.9 7 13 7 13Z" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="9" r="2.5" fill="currentColor"/>
+            </svg>
+            <span class="btn-text-stack">
+              <strong>Amap · 高德地图</strong>
+              <small>Recommended in China <span class="cn">/ 境内定位最准</span></small>
+            </span>
+          </span>
+          <span class="badge-best">BEST GPS<br><span class="cn">首选</span></span>
+        </a>
+
+        <div class="sub-grid-2">
+          <a class="btn-sub-glass" href="https://maps.apple.com/?q=%E9%95%BF%E6%B2%99%E5%B8%82%E5%BC%80%E7%A6%8F%E5%8C%BA%E6%B9%98%E6%B1%9F%E5%8C%97%E8%B7%AF%E4%B8%89%E6%AE%B51500%E5%8F%B7%E5%8D%8E%E5%A4%8F%E9%93%B6%E8%A1%8C%E9%95%BF%E6%B2%99%E5%BC%80%E7%A6%8F%E6%94%AF%E8%A1%8C" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 21s6-5.6 6-11.5A6 6 0 0 0 6 9.5C6 15.4 12 21 12 21Z" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="9.5" r="2" fill="currentColor"/>
+            </svg>
+            <span>Apple Maps</span>
+          </a>
+          <a class="btn-sub-glass" href="https://www.google.com/maps/search/?api=1&amp;query=Hua+Xia+Bank+Changsha+Kaifu+Sub-branch+%E9%95%BF%E6%B2%99%E5%B8%82%E5%BC%80%E7%A6%8F%E5%8C%BA%E6%B9%98%E6%B1%9F%E5%8C%97%E8%B7%AF%E4%B8%89%E6%AE%B51500%E5%8F%B7" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+              <path d="m14.8 8-1.5 5.3L8 15l1.5-5.4L14.8 8Z" fill="currentColor"/>
+            </svg>
+            <span>Google Maps</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Group 2: Taxi & DiDi Assistance -->
+      <div class="action-group" role="region" aria-label="Taxi and DiDi / 打车协助组">
+        <div class="group-header">
+          <span>🚕 Taxi &amp; DiDi <span class="cn">/ 打车协助</span></span>
+          <span>Ride Helper</span>
+        </div>
+
+        <button class="btn-taxi-main" type="button" data-open-modal="driverModal">
+          <span>🚕 Taxi Card · Show to Taxi Driver <span class="cn">/ 出示给司机看</span></span>
+          <span>›</span>
+        </button>
+
+        <button class="btn-didi-copy" type="button" id="copyAddress">
+          <span>📋 Copy Chinese Address (For DiDi) <span class="cn">/ 复制滴滴地址</span></span>
+        </button>
+      </div>
+
+      <!-- Bottom Scroll CTA -->
+      <a class="scroll-guide-btn" href="#secHours">
+        <span>View Full Guide ↓ <span class="cn">/ 查看完整办理指南</span></span>
+      </a>
+    </section>
+
+    <!-- Main Sequential Sections 01 - 05 -->
+    <main>
+      <!-- 01: Hours & Limit -->
+      <section class="content-card" id="secHours" aria-labelledby="hoursTitle">
+        <div class="section-heading">
+          <span class="section-number">01</span>
+          <div>
+            <h2 id="hoursTitle">Hours &amp; Limit</h2>
+            <p class="cn">营业时间、免预约额度与可兑币种</p>
+          </div>
+        </div>
+
+        <div class="highlight-grid">
+          <div class="hero-stat-box">
+            <div class="stat-top-row">
+              <span class="stat-kicker">Counter Hours <span class="cn">· 柜台营业时间</span></span>
+              <div class="status-badge closed" id="openStatusSec" aria-hidden="true">
+                <span class="status-dot"></span>
+                <span class="status-text">Checking…</span>
+              </div>
+            </div>
+            <div class="stat-big-time">09:00 – 17:00</div>
+            <div class="stat-sub">Monday – Friday <span class="cn">/ 周一至周五（北京时间）</span></div>
+          </div>
+
+          <div class="quota-spotlight">
+            <div class="quota-title">Walk-in Quota <span class="cn">· 免预约额度</span></div>
+            <p class="quota-big">Up to USD 5,000 equivalent / day</p>
+            <p class="quota-cn cn">每人每日等值 5,000 美元内小额兑换免预约</p>
+          </div>
+        </div>
+
+        <div class="arrive-pill">
+          <span>⏰</span>
+          <span>Arrive before 16:30 <span class="cn">/ 建议 16:30 前到店（首次建档需 15–25 分钟）</span></span>
+        </div>
+
+        <div class="currency-grid" aria-label="Supported currencies">
+          <div class="currency-card">
+            <span class="currency-flag">🇺🇸</span>
+            <strong>USD</strong>
+            <span>US Dollar<br><span class="cn">美元</span></span>
+          </div>
+          <div class="currency-card">
+            <span class="currency-flag">🇪🇺</span>
+            <strong>EUR</strong>
+            <span>Euro<br><span class="cn">欧元</span></span>
+          </div>
+          <div class="currency-card">
+            <span class="currency-flag">🇭🇰</span>
+            <strong>HKD</strong>
+            <span>HK Dollar<br><span class="cn">港币</span></span>
+          </div>
+        </div>
+
+        <details class="detail-expander">
+          <summary>
+            <span class="expander-left">
+              <span class="expander-sign" aria-hidden="true"></span>
+              <span class="expander-label-closed">Holiday Rules, Rate &amp; Full Street Address <span class="cn">/ 节假日说明、汇率与完整街道地址</span></span>
+              <span class="expander-label-open">Hide Details <span class="cn">/ 收起详情 ↑</span></span>
+            </span>
+            <span class="expander-arrow" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="expander-body">
+            <ul>
+              <li><strong>Weekends &amp; Public Holidays:</strong> Personal foreign exchange counters are closed on weekends and Chinese statutory holidays. Outside counter hours, please use the <strong>24/7 ATM right outside the branch</strong>.<br><span class="cn">周末及中国法定节假日对私外汇柜台暂停营业；非营业时段请使用网点门外 24 小时自助银行 ATM 取现。</span></li>
+              <li><strong>First-Time KYC Duration:</strong> First-time customer profile registration takes about <strong>15–25 minutes</strong>. Please arrive before 16:30.<br><span class="cn">外宾首次办理需在柜台建立客户信息档案，耗时约 15–25 分钟，建议 16:30 前到店。</span></li>
+              <li><strong>Exchange Rate:</strong> Settled at Hua Xia Bank's real-time <strong>Cash Buying Rate (现钞买入价)</strong>.<br><span class="cn">兑换汇率按华夏银行当日实时现钞买入价折算。</span></li>
+              <li><strong>Full Address:</strong> Shop 5–9, 1/F, Conference Center, Building 1, Zone A3, No. 1500 Section 3 of Xiangjiang North Road, Xinhe Sub-district, Kaifu District, Changsha.<br><span class="cn">完整地址：长沙市开福区新河街道湘江北路三段1500号A3区1栋会议中心一楼5-9号铺。</span></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 02: Before You Go -->
+      <section class="content-card" id="secPrep" aria-labelledby="prepTitle">
+        <div class="section-heading">
+          <span class="section-number">02</span>
+          <div>
+            <h2 id="prepTitle">Before You Go</h2>
+            <p class="cn">出发前准备 · 点击核对清单</p>
+          </div>
+        </div>
+
+        <div class="progress-head">
+          <span>Preparation Checklist <span class="cn">/ 准备进度</span></span>
+          <span id="progressText">0 of 3 ready</span>
+        </div>
+        <div class="progress-track" id="checkProgress" role="progressbar" aria-label="Preparation progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="checklist">
+          <!-- Item 1: Highest Priority with Red Border & Badge -->
+          <label class="check-item priority-must">
+            <input type="checkbox" class="prep-check" data-check="id">
+            <span class="check-copy">
+              <span class="check-title-row">
+                <strong>🛂 1. Original Passport <span class="cn">/ 护照等有效证件原件</span></strong>
+                <span class="must-badge">MUST BE ORIGINAL <span class="cn">/ 仅限原件</span></span>
+              </span>
+              <p class="check-short">Strictly NO photocopies, digital photos, or driver's licenses. <span class="cn">/ 严禁使用照片、复印件或驾照。</span></p>
+            </span>
+          </label>
+
+          <!-- Item 2 -->
+          <label class="check-item">
+            <input type="checkbox" class="prep-check" data-check="hotel">
+            <span class="check-copy">
+              <span class="check-title-row">
+                <strong>🏨 2. Hotel &amp; Phone <span class="cn">/ 酒店中文地址与联系电话</span></strong>
+              </span>
+              <p class="check-short">Required for mandatory bank customer profile (KYC) setup. <span class="cn">/ 柜台建立客户档案必填。</span></p>
+            </span>
+          </label>
+
+          <!-- Item 3 -->
+          <label class="check-item">
+            <input type="checkbox" class="prep-check" data-check="notes">
+            <span class="check-copy">
+              <span class="check-title-row">
+                <strong>💵 3. Crisp Banknotes <span class="cn">/ 整洁完好的外币纸币</span></strong>
+              </span>
+              <p class="check-short">No tears, heavy creases, ink stamps, or graffiti. <span class="cn">/ 严禁破损、撕裂、盖章或涂鸦。</span></p>
+            </span>
+          </label>
+        </div>
+
+        <details class="detail-expander">
+          <summary>
+            <span class="expander-left">
+              <span class="expander-sign" aria-hidden="true"></span>
+              <span class="expander-label-closed">Accepted IDs, KYC &amp; Banknote Rules <span class="cn">/ 证件范围、建档与纸币品相详情</span></span>
+              <span class="expander-label-open">Hide Details <span class="cn">/ 收起详情 ↑</span></span>
+            </span>
+            <span class="expander-arrow" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="expander-body">
+            <ul>
+              <li><strong>Accepted Original IDs:</strong> Foreign Passport (original, with valid visa/entry stamp), Foreign Permanent Resident ID Card, or HK/Macau/Taiwan Mainland Travel Permit original.<br><span class="cn">有效身份证件范围：外国护照原件（含有效签证或入境章）、外国人永久居留身份证、港澳台居民来往内地通行证原件。</span></li>
+              <li><strong>KYC Registration:</strong> Chinese banking regulations require your hotel's Chinese name/address and a reachable phone number to create a basic customer profile.<br><span class="cn">根据银行监管要求，首次办理需登记境内住址（所住酒店中文名及地址）与可联系的手机号码。</span></li>
+              <li><strong>Banknote Condition:</strong> Cash authentication machines reject notes with missing corners, tape, ink marks, or heavy wear.<br><span class="cn">验钞机对现钞品相要求严格，缺角、粘贴、水渍、印章或严重折痕的纸币可能无法通过验钞机。</span></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 03: At the Counter -->
+      <section class="content-card" id="secCounter" aria-labelledby="counterTitle">
+        <div class="section-heading">
+          <span class="section-number">03</span>
+          <div>
+            <h2 id="counterTitle">At the Counter</h2>
+            <p class="cn">柜台办理四步流程</p>
+          </div>
+        </div>
+
+        <button class="staff-button" type="button" data-open-modal="staffModal">
+          <span>💬 Show to Bank Staff <span class="cn">/ 出示给大堂经理</span></span>
+        </button>
+
+        <div class="timeline">
+          <article class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-content">
+              <h3>Queue Ticket <span class="cn">/ 出示护照取号</span></h3>
+              <p>Present original passport to get a Personal FX queue slip. <span class="cn">/ 向大堂经理出示护照取个人外汇号。</span></p>
+            </div>
+          </article>
+
+          <article class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-content">
+              <h3>KYC Setup <span class="cn">/ 核验身份与建档</span></h3>
+              <p>Teller verifies passport &amp; registers hotel/phone info. <span class="cn">/ 柜员核验护照并建立或核对客户信息。</span></p>
+            </div>
+          </article>
+
+          <article class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-content">
+              <h3>Cash Count <span class="cn">/ 清点验钞并折算</span></h3>
+              <p>Authenticate USD/EUR/HKD notes at real-time Cash Buying Rate. <span class="cn">/ 现钞清点验真，按当日现钞买入价折算。</span></p>
+            </div>
+          </article>
+
+          <article class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-content">
+              <h3>Get RMB &amp; Memo <span class="cn">/ 领取人民币与水单</span></h3>
+              <p>Sign slip, count RMB cash at counter &amp; keep your Exchange Memo. <span class="cn">/ 人民币交割，当面点清并领取回单及兑换水单。</span></p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Always-visible High-Priority Memo Alert -->
+        <div class="memo-alert">
+          <strong>⚠️ KEEP YOUR EXCHANGE MEMO SAFE! <span class="cn">/ 请妥善保管《外汇兑换水单》原件！</span></strong>
+          <p>
+            You MUST present the original Exchange Memo along with your passport if you want to convert unused RMB back into foreign currency before leaving China.
+            <span class="cn">离境前如需将未用完的人民币兑回外币，必须凭本人护照及原兑换水单办理。</span>
+          </p>
+        </div>
+
+        <details class="detail-expander">
+          <summary>
+            <span class="expander-left">
+              <span class="expander-sign" aria-hidden="true"></span>
+              <span class="expander-label-closed">Detailed Counter &amp; Re-exchange Rules <span class="cn">/ 四步流程详解与离境兑回规则</span></span>
+              <span class="expander-label-open">Hide Details <span class="cn">/ 收起详情 ↑</span></span>
+            </span>
+            <span class="expander-arrow" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="expander-body">
+            <ul>
+              <li><strong>Step 1 – Lobby Queue:</strong> Tap the red button above to show the Chinese flashcard to the lobby manager at the entrance so they can print a "Personal Foreign Exchange" ticket for you.<br><span class="cn">进门后点击上方红色按钮出示给大堂经理，工作人员将协助您取【个人外汇业务】排队号。</span></li>
+              <li><strong>Step 2 &amp; 3 – Counter Processing:</strong> When your number is called, hand your passport and foreign banknotes to the teller. The teller will verify the notes and confirm the exchange rate with you.<br><span class="cn">叫号后前往指定柜台，递交护照原件及外币现钞，柜员核验无误后告知当日折算金额。</span></li>
+              <li><strong>Step 4 – Receipt &amp; Re-exchange:</strong> Count your RMB cash before leaving the window. Keep the printed <em>Foreign Exchange Memo</em> safe for airport or bank re-exchange prior to departure.<br><span class="cn">请当面点清人民币现金，并将《外汇兑换水单》与护照放在一起妥善保存，以便离境前兑回未用完的人民币。</span></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 04: ATM Withdrawal (Unified White Background Card) -->
+      <section class="content-card" id="secAtm" aria-labelledby="atmTitle">
+        <div class="section-heading">
+          <span class="section-number">04</span>
+          <div>
+            <h2 id="atmTitle">ATM Withdrawal</h2>
+            <p class="cn">24小时境外卡取现指南</p>
+          </div>
+        </div>
+
+        <div class="atm-spotlight">
+          <div class="atm-top-row">
+            <span class="atm-kicker">Single Withdrawal Limit <span class="cn">· 单笔取现限额</span></span>
+            <span class="badge-247">24/7 Available</span>
+          </div>
+          <p class="atm-limit-big">Up to RMB 3,000 / transaction</p>
+          <p class="atm-limit-sub">单笔一般不超过 3,000 元人民币 · 可分次取款</p>
+        </div>
+
+        <div class="card-brands" aria-label="Supported card networks">
+          <span class="brand-badge brand-unionpay">UnionPay 银联</span>
+          <span class="brand-badge brand-visa">VISA</span>
+          <span class="brand-badge"><span class="mc-circles" aria-hidden="true"></span>Mastercard</span>
+        </div>
+
+        <div class="atm-tags">
+          <span class="atm-tag-pill">🌐 English UI <span class="cn">英文界面</span></span>
+          <span class="atm-tag-pill">🔢 4-Digit PIN OK <span class="cn">支持4位密码</span></span>
+          <span class="atm-tag-pill">🕒 24/7 Outside Branch <span class="cn">门外全天可用</span></span>
+        </div>
+
+        <details class="detail-expander">
+          <summary>
+            <span class="expander-left">
+              <span class="expander-sign" aria-hidden="true"></span>
+              <span class="expander-label-closed">4-Digit PIN Guide &amp; Alipay/WeChat Pay Tip <span class="cn">/ 4位密码输入方法与绑外卡贴士</span></span>
+              <span class="expander-label-open">Hide Details <span class="cn">/ 收起详情 ↑</span></span>
+            </span>
+            <span class="expander-arrow" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="expander-body">
+            <ul>
+              <li><strong>How to Enter a 4-Digit PIN:</strong> Chinese ATMs default to a 6-digit PIN prompt. If your home bank card uses a <strong>4-digit PIN</strong>, simply enter your 4 digits and press the physical <strong>Confirm / Enter (确认)</strong> key directly.<br><span class="cn">4位密码输入方法：国内 ATM 默认提示输入 6 位密码，若您的境外卡为 4 位密码，直接输入 4 位数字后按键盘上的【确认/Enter】键即可。</span></li>
+              <li><strong>Multiple Withdrawals:</strong> Each transaction dispenses up to RMB 3,000. If you need more cash, you can repeat the withdrawal process subject to your home bank's daily limit.<br><span class="cn">单笔取现一般上限为 3,000 元人民币；如需更多现金，可退卡或继续分笔取款（受发卡行日累计限额约束）。</span></li>
+              <li><strong>💡 Cashless Pro Tip (Alipay &amp; WeChat Pay):</strong> You can link your international Visa or Mastercard directly inside the <strong>Alipay</strong> or <strong>WeChat</strong> app to scan QR codes for taxis, metro, dining, and shopping across Changsha!<br><span class="cn">移动支付贴士：您也可以在支付宝（Alipay）或微信（WeChat）中直接绑定境外 Visa/Mastercard 卡扫码乘车、打车和用餐，只需备少量人民币现金应急。</span></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 05: Photos & Landmarks (3 Full-Width Vertical Photos) -->
+      <section class="content-card" id="secPhotos" aria-labelledby="photosTitle">
+        <div class="section-heading">
+          <span class="section-number">05</span>
+          <div>
+            <h2 id="photosTitle">Photos &amp; Landmarks</h2>
+            <p class="cn">网点实景照片 · 点击图片全屏放大</p>
+          </div>
+        </div>
+
+        <div class="gallery-vertical">
+          <!-- Photo 1 -->
+          <figure class="photo-card">
+            <button class="photo-frame" type="button" aria-label="Enlarge surrounding landmark image / 放大周边地标图片">
+              <!-- 【图片替换槽位 1】在下方 img 标签中加入 src="你的周边地标照片.jpg" -->
+              <img class="photo-img" alt="Surrounding Landmark: Building 1, Zone A3 Conference Center" decoding="async">
+              <span class="photo-fallback">
+                <span class="fallback-inner">
+                  <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <path d="M16 83h68M24 82V36l26-19 26 19v46" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M36 82V52h28v30M31 38h38M19 31l31-23 31 23" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M42 62h16M50 52v30" stroke="#8CEBF3" stroke-width="3"/>
+                    <circle cx="79" cy="22" r="9" fill="#F5A623"/>
+                  </svg>
+                  <span class="fallback-copy">
+                    <strong>1. Surrounding Landmark &amp; Conference Center</strong>
+                    <small>周边地标与会议中心（A3区1栋会议中心一楼外景）<br>Tap to preview / 点击放大预览</small>
+                  </span>
+                </span>
+              </span>
+            </button>
+            <figcaption class="photo-caption">
+              <strong>1. Surrounding Landmark</strong>
+              <span class="cn">周边地标与会议中心（A3区1栋会议中心一楼外景）</span>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 2 -->
+          <figure class="photo-card">
+            <button class="photo-frame" type="button" aria-label="Enlarge bank entrance image / 放大银行门头图片">
+              <!-- 【图片替换槽位 2】在下方 img 标签中加入 src="你的银行门头照片.jpg" -->
+              <img class="photo-img" alt="Hua Xia Bank Entrance: Shops 5–9 on 1/F" decoding="async">
+              <span class="photo-fallback" style="background:linear-gradient(140deg,#82172B,#C8102E 58%,#E06B57)">
+                <span class="fallback-inner">
+                  <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <path d="M13 35h74L50 13 13 35ZM20 82h60M15 89h70" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M24 40v36M40 40v36M60 40v36M76 40v36" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M44 25h12" stroke="#FFE399" stroke-width="4" stroke-linecap="round"/>
+                  </svg>
+                  <span class="fallback-copy">
+                    <strong>2. Hua Xia Bank Entrance</strong>
+                    <small>华夏银行门头实景（会议中心一楼5-9号铺）<br>Tap to preview / 点击放大预览</small>
+                  </span>
+                </span>
+              </span>
+            </button>
+            <figcaption class="photo-caption">
+              <strong>2. Hua Xia Bank Entrance</strong>
+              <span class="cn">华夏银行门头实景（会议中心一楼5-9号铺）</span>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 3 -->
+          <figure class="photo-card">
+            <button class="photo-frame" type="button" aria-label="Enlarge 24/7 ATM location image / 放大24小时ATM位置图片">
+              <!-- 【图片替换槽位 3】在下方 img 标签中加入 src="你的ATM位置照片.jpg" -->
+              <img class="photo-img" alt="24/7 Self-Service Bank and ATM Location" decoding="async">
+              <span class="photo-fallback" style="background:linear-gradient(140deg,#0F172A,#173C68 62%,#126D83)">
+                <span class="fallback-inner">
+                  <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <rect x="20" y="12" width="60" height="77" rx="7" stroke="currentColor" stroke-width="4"/>
+                    <rect x="29" y="22" width="42" height="24" rx="3" fill="#75E2EE" opacity="0.9"/>
+                    <path d="M32 56h36M35 67h18M68 67h3M35 76h18M68 76h3" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="65" cy="34" r="4" fill="#0F172A"/>
+                    <path d="m36 33 7 5 10-10" stroke="#087A52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="fallback-copy">
+                    <strong>3. 24/7 ATM Location</strong>
+                    <small>24小时自助银行与ATM位置<br>Tap to preview / 点击放大预览</small>
+                  </span>
+                </span>
+              </span>
+            </button>
+            <figcaption class="photo-caption">
+              <strong>3. 24/7 ATM Location</strong>
+              <span class="cn">24小时自助银行与ATM位置</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Final Module: Contact & Assistance -->
+      <section class="content-card" id="secContact" aria-labelledby="contactTitle">
+        <div class="section-heading">
+          <span class="section-number" style="background:var(--hx-red)">☎</span>
+          <div>
+            <h2 id="contactTitle">Contact &amp; Assistance</h2>
+            <p class="cn">紧急协助与联系方式</p>
+          </div>
+        </div>
+
+        <div class="contact-person">
+          <span class="avatar">XIA</span>
+          <div>
+            <strong>Xia Yazhou · 夏亚洲</strong>
+            <span>International Guest Assistance <span class="cn">/ 外宾协助联系人</span></span>
+          </div>
+        </div>
+
+        <div class="contact-list">
+          <a class="contact-action" href="tel:+8617865737607">
+            <span class="contact-left">
+              <span class="contact-icon">📞</span>
+              <span class="contact-copy">
+                <small>Phone <span class="cn">/ 电话 · 点击拨打</span></small>
+                <strong>+86 17865737607</strong>
+              </span>
+            </span>
+            <span class="contact-arrow">›</span>
+          </a>
+
+          <button class="contact-action" type="button" data-copy-wechat>
+            <span class="contact-left">
+              <span class="contact-icon">💬</span>
+              <span class="contact-copy">
+                <small>WeChat <span class="cn">/ 微信 · 点击复制微信号</span></small>
+                <strong>xyz2872369482</strong>
+              </span>
+            </span>
+            <span class="contact-arrow">📋</span>
+          </button>
+
+          <button class="contact-action" type="button" data-demo-whatsapp>
+            <span class="contact-left">
+              <span class="contact-icon">🟢</span>
+              <span class="contact-copy">
+                <small>WhatsApp <span class="cn">· 演示通道</span></small>
+                <strong>Demo / 演示通道（隐私已脱敏）</strong>
+              </span>
+            </span>
+            <span class="contact-arrow">›</span>
+          </button>
+
+          <a class="contact-action" href="tel:95577">
+            <span class="contact-left">
+              <span class="contact-icon">🏦</span>
+              <span class="contact-copy">
+                <small>Hua Xia Bank Hotline <span class="cn">/ 华夏银行全国客服热线</span></small>
+                <strong>95577</strong>
+              </span>
+            </span>
+            <span class="contact-arrow">›</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      Branch hours, exchange rates and transaction limits are subject to the bank's latest policies and on-screen ATM instructions.<br>
+      <span class="cn">网点营业时间、汇率及交易限额以银行最新规定和 ATM 屏幕提示为准。</span>
+    </footer>
+  </div>
+
+  <!-- Left Slide-Out Directory Drawer -->
+  <div class="drawer-root" id="sideDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-header">
+        <div class="drawer-brand">
+          <span class="drawer-brand-kicker">Directory · 章节导航</span>
+          <h2 class="drawer-brand-title" id="drawerTitle">Quick Guide Menu</h2>
+        </div>
+        <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu / 关闭目录">×</button>
+      </div>
+
+      <nav class="drawer-nav" aria-label="Section directory">
+        <a class="drawer-item active" href="#topGuide" data-drawer-link>
+          <span class="drawer-num">00</span>
+          <span class="drawer-copy">
+            <strong>Top · Quick Guide</strong>
+            <span class="cn">返回首屏导览与打车</span>
+          </span>
+        </a>
+        <a class="drawer-item" href="#secHours" data-drawer-link>
+          <span class="drawer-num">01</span>
+          <span class="drawer-copy">
+            <strong>Hours &amp; Limit</strong>
+            <span class="cn">营业时间、额度与币种</span>
+          </span>
+        </a>
+        <a class="drawer-item" href="#secPrep" data-drawer-link>
+          <span class="drawer-num">02</span>
+          <span class="drawer-copy">
+            <strong>Before You Go</strong>
+            <span class="cn">出发前准备</span>
+          </span>
+        </a>
+        <a class="drawer-item" href="#secCounter" data-drawer-link>
+          <span class="drawer-num">03</span>
+          <span class="drawer-copy">
+            <strong>At the Counter</strong>
+            <span class="cn">柜台办理流程</span>
+          </span>
+        </a>
+        <a class="drawer-item" href="#secAtm" data-drawer-link>
+          <span class="drawer-num">04</span>
+          <span class="drawer-copy">
+            <strong>ATM Withdrawal</strong>
+            <span class="cn">境外卡取现</span>
+          </span>
+        </a>
+        <a class="drawer-item" href="#secPhotos" data-drawer-link>
+          <span class="drawer-num">05</span>
+          <span class="drawer-copy">
+            <strong>Photos &amp; Landmarks</strong>
+            <span class="cn">网点实景照片</span>
+          </span>
+        </a>
+      </nav>
+
+      <div class="drawer-footer">
+        <a class="drawer-contact-link" href="#secContact" data-drawer-link>
+          <span class="drawer-contact-main">
+            <strong>☎ Contact &amp; Assistance</strong>
+            <span class="drawer-contact-sub cn">联系夏亚洲与华夏银行</span>
+          </span>
+          <span>›</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Sticky Bottom 3-Button Contact Bar -->
+  <nav class="sticky-bar" aria-label="Quick contact / 快捷联系">
+    <a class="sticky-action call" href="tel:+8617865737607">
+      <span>📞</span>
+      <span>Call<br><span class="cn">电话</span></span>
+    </a>
+    <button class="sticky-action wechat" type="button" data-copy-wechat>
+      <span>💬</span>
+      <span>WeChat<br><span class="cn">复制微信</span></span>
+    </button>
+    <button class="sticky-action whatsapp" type="button" data-demo-whatsapp>
+      <span>🟢</span>
+      <span>WhatsApp<br><span class="cn">演示模式</span></span>
+    </button>
+  </nav>
+
+  <!-- Modal: Taxi Driver Flashcard -->
+  <div class="modal" id="driverModal" role="dialog" aria-modal="true" aria-labelledby="driverModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close / 关闭">×</button>
+      <div class="flashcard">
+        <span class="flashcard-kicker">请师傅协助 · TAXI DRIVER CARD</span>
+        <h2 id="driverModalTitle">师傅您好，请带我去：<br><span style="color:#C8102E">华夏银行（长沙开福支行）</span></h2>
+        <p class="flash-address">📍 地址：开福区湘江北路三段1500号<br>A3区1栋会议中心一楼<br>5-9号铺</p>
+        <p class="flash-note">Show this screen to your taxi or DiDi driver.<br>请直接将本屏幕出示给司机师傅看。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Bank Staff Flashcard -->
+  <div class="modal" id="staffModal" role="dialog" aria-modal="true" aria-labelledby="staffModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close / 关闭">×</button>
+      <div class="flashcard">
+        <span class="flashcard-kicker">外宾个人外汇业务 · BANK STAFF CARD</span>
+        <h2 id="staffModalTitle">您好！我是外宾，想用外币现钞<br>（美元 / 欧元 / 港币）<br>兑换人民币现金。</h2>
+        <div class="staff-ticket">请帮我取一个<br>【个人外汇业务】<br>排队号，谢谢！</div>
+        <p class="flash-note">Show this screen to the lobby manager at the entrance.<br>进门后请直接将本页面出示给大堂经理。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Photo Lightbox -->
+  <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel lightbox-panel">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close preview / 关闭预览">×</button>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var body = document.body;
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+      var lastFocusedElement = null;
+
+      /* Toast Helper */
+      function showToast(message) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add("show");
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove("show");
+        }, 4000);
+      }
+
+      /* Left Drawer Control */
+      var sideDrawer = document.getElementById("sideDrawer");
+      var drawerOpenBtn = document.getElementById("drawerOpenBtn");
+      var drawerCloseBtn = document.getElementById("drawerCloseBtn");
+      var drawerBackdrop = document.getElementById("drawerBackdrop");
+      var drawerLinks = Array.prototype.slice.call(document.querySelectorAll("[data-drawer-link]"));
+
+      function openDrawer() {
+        lastFocusedElement = document.activeElement;
+        sideDrawer.classList.add("open");
+        sideDrawer.setAttribute("aria-hidden", "false");
+        drawerOpenBtn.setAttribute("aria-expanded", "true");
+        body.classList.add("drawer-open");
+        drawerCloseBtn.focus();
+      }
+
+      function closeDrawer(restoreFocus) {
+        if (!sideDrawer.classList.contains("open")) return;
+        sideDrawer.classList.remove("open");
+        sideDrawer.setAttribute("aria-hidden", "true");
+        drawerOpenBtn.setAttribute("aria-expanded", "false");
+        body.classList.remove("drawer-open");
+        if (restoreFocus && lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+        }
+      }
+
+      drawerOpenBtn.addEventListener("click", openDrawer);
+      drawerCloseBtn.addEventListener("click", function () { closeDrawer(true); });
+      drawerBackdrop.addEventListener("click", function () { closeDrawer(true); });
+
+      drawerLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          drawerLinks.forEach(function (item) { item.classList.remove("active"); });
+          link.classList.add("active");
+          closeDrawer(false);
+        });
+      });
+
+      /* Active Section Highlight in Drawer via Scroll */
+      var sectionIds = ["topGuide", "secHours", "secPrep", "secCounter", "secAtm", "secPhotos", "secContact"];
+      function syncActiveSection() {
+        var scrollPosition = window.scrollY + 140;
+        var currentId = "topGuide";
+        sectionIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollPosition) {
+            currentId = id;
+          }
+        });
+        drawerLinks.forEach(function (link) {
+          var isMatch = link.getAttribute("href") === "#" + currentId;
+          link.classList.toggle("active", isMatch);
+        });
+      }
+      window.addEventListener("scroll", syncActiveSection, { passive: true });
+      syncActiveSection();
+
+      /* Language View Switch (EN / 中英) */
+      function setLanguageView(view) {
+        var selected = view === "en" ? "en" : "bilingual";
+        body.setAttribute("data-lang", selected);
+        document.documentElement.lang = selected === "en" ? "en" : "zh-CN";
+        document.querySelectorAll("[data-lang-set]").forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button.getAttribute("data-lang-set") === selected));
+        });
+        updateOpenStatus();
+        try {
+          window.localStorage.setItem("hxGuideLanguage", selected);
+        } catch (error) {
+          /* Safe fallback if storage is restricted */
+        }
+      }
+
+      document.querySelectorAll("[data-lang-set]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          setLanguageView(button.getAttribute("data-lang-set"));
+        });
+      });
+
+      /* Real-Time Beijing (UTC+8) Open Status */
+      function getBeijingTime() {
+        try {
+          var formatter = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Shanghai",
+            weekday: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+          });
+          var parts = formatter.formatToParts(new Date());
+          var values = {};
+          parts.forEach(function (part) {
+            if (part.type !== "literal") values[part.type] = part.value;
+          });
+          return { weekday: values.weekday, hour: Number(values.hour), minute: Number(values.minute) };
+        } catch (error) {
+          var shifted = new Date(Date.now() + 8 * 60 * 60 * 1000);
+          var weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+          return { weekday: weekdays[shifted.getUTCDay()], hour: shifted.getUTCHours(), minute: shifted.getUTCMinutes() };
+        }
+      }
+
+      function updateOpenStatus() {
+        var now = getBeijingTime();
+        var minutes = now.hour * 60 + now.minute;
+        var isWeekday = ["Mon", "Tue", "Wed", "Thu", "Fri"].indexOf(now.weekday) !== -1;
+        var isOpen = isWeekday && minutes >= 540 && minutes < 1020;
+        var isEn = body.getAttribute("data-lang") === "en";
+        var label = isOpen
+          ? (isEn ? "Counter Open Now" : "Counter Open Now / 柜台营业中")
+          : (isEn ? "Counter Closed — Use 24/7 ATM" : "Counter Closed — Use 24/7 ATM / 柜台休息·请用ATM");
+
+        ["openStatus", "openStatusSec"].forEach(function (id) {
+          var badge = document.getElementById(id);
+          if (!badge) return;
+          badge.classList.toggle("open", isOpen);
+          badge.classList.toggle("closed", !isOpen);
+          var txt = badge.querySelector(".status-text");
+          if (txt) txt.textContent = label;
+          badge.setAttribute("title", "Beijing Time (UTC+8), Monday–Friday 09:00–17:00");
+        });
+      }
+
+      try {
+        setLanguageView(window.localStorage.getItem("hxGuideLanguage") || "bilingual");
+      } catch (error) {
+        setLanguageView("bilingual");
+      }
+      window.setInterval(updateOpenStatus, 60000);
+
+      /* Clipboard Copy Helper */
+      function legacyCopy(text) {
+        var textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        var copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch (error) {
+          copied = false;
+        }
+        document.body.removeChild(textarea);
+        return copied;
+      }
+
+      function copyText(text, successMessage) {
+        function fallback() {
+          if (legacyCopy(text)) {
+            showToast(successMessage);
+          } else {
+            showToast("Please copy manually / 请手动复制: " + text);
+          }
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMessage);
+          }).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      var chineseAddress = "长沙市开福区新河街道湘江北路三段1500号A3区1栋会议中心一楼5-9号铺（华夏银行长沙开福支行）";
+      document.getElementById("copyAddress").addEventListener("click", function () {
+        copyText(chineseAddress, "✓ Chinese Address Copied! Paste into DiDi / 中文地址已复制，可粘贴到滴滴打车");
+      });
+
+      document.querySelectorAll("[data-copy-wechat]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          copyText("xyz2872369482", "✓ WeChat Copied (xyz2872369482)! Open WeChat -> Add Contacts -> Paste");
+        });
+      });
+
+      document.querySelectorAll("[data-demo-whatsapp]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          showToast("✓ Portfolio Demo Mode: External WhatsApp number is hidden for privacy / 作品集演示模式：已隐藏真实外部 WhatsApp 号码");
+        });
+      });
+
+      /* Preparation Checklist Progress */
+      var prepChecks = Array.prototype.slice.call(document.querySelectorAll(".prep-check"));
+      function updateChecklist(save) {
+        var checked = prepChecks.filter(function (box) { return box.checked; }).length;
+        document.getElementById("progressText").textContent = checked === 3 ? "3 of 3 — Ready to go! ✓" : (checked + " of 3 ready");
+        document.getElementById("progressFill").style.width = (checked / 3 * 100) + "%";
+        document.getElementById("checkProgress").setAttribute("aria-valuenow", String(checked));
+        if (save) {
+          try {
+            window.localStorage.setItem("hxGuideChecklist", JSON.stringify(prepChecks.map(function (box) { return box.checked; })));
+          } catch (error) {
+            /* Ignore storage errors */
+          }
+        }
+      }
+
+      try {
+        var savedChecks = JSON.parse(window.localStorage.getItem("hxGuideChecklist") || "[]");
+        if (Array.isArray(savedChecks)) {
+          prepChecks.forEach(function (box, index) { box.checked = savedChecks[index] === true; });
+        }
+      } catch (error) {
+        /* Ignore invalid JSON */
+      }
+      prepChecks.forEach(function (box) {
+        box.addEventListener("change", function () { updateChecklist(true); });
+      });
+      updateChecklist(false);
+
+      /* Photo Slot & Fallback Sync */
+      function syncPhoto(img) {
+        var frame = img.closest(".photo-frame");
+        var fallback = frame.querySelector(".photo-fallback");
+        if (!img.getAttribute("src")) {
+          img.hidden = true;
+          fallback.hidden = false;
+          return;
+        }
+        function loaded() {
+          img.hidden = false;
+          fallback.hidden = true;
+        }
+        function failed() {
+          img.hidden = true;
+          fallback.hidden = false;
+        }
+        img.addEventListener("load", loaded);
+        img.addEventListener("error", failed);
+        if (img.complete) {
+          if (img.naturalWidth > 0) loaded(); else failed();
+        }
+      }
+      document.querySelectorAll(".photo-img").forEach(syncPhoto);
+
+      /* Modals & Lightbox */
+      function openModal(id) {
+        var modal = document.getElementById(id);
+        if (!modal) return;
+        lastFocusedElement = document.activeElement;
+        modal.hidden = false;
+        body.classList.add("modal-open");
+        var closeButton = modal.querySelector(".modal-close");
+        if (closeButton) closeButton.focus();
+      }
+
+      function closeModal(modal) {
+        if (!modal) return;
+        modal.hidden = true;
+        if (!document.querySelector(".modal:not([hidden])")) {
+          body.classList.remove("modal-open");
+        }
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+        }
+      }
+
+      document.querySelectorAll("[data-open-modal]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          openModal(button.getAttribute("data-open-modal"));
+        });
+      });
+
+      document.querySelectorAll("[data-close-modal]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          closeModal(button.closest(".modal"));
+        });
+      });
+
+      document.querySelectorAll(".photo-frame").forEach(function (frame) {
+        frame.addEventListener("click", function () {
+          var media = document.getElementById("lightboxMedia");
+          var image = frame.querySelector(".photo-img");
+          var caption = frame.closest(".photo-card").querySelector(".photo-caption");
+          media.innerHTML = "";
+          if (image.getAttribute("src") && !image.hidden && image.naturalWidth > 0) {
+            var enlargedImage = document.createElement("img");
+            enlargedImage.src = image.currentSrc || image.src;
+            enlargedImage.alt = image.alt;
+            media.appendChild(enlargedImage);
+          } else {
+            media.appendChild(frame.querySelector(".photo-fallback").cloneNode(true));
+          }
+          document.getElementById("lightboxCaption").textContent = caption.textContent.trim();
+          openModal("lightbox");
+        });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          if (sideDrawer.classList.contains("open")) {
+            closeDrawer(true);
+            return;
+          }
+          var visibleModal = document.querySelector(".modal:not([hidden])");
+          if (visibleModal) closeModal(visibleModal);
+        }
+      });
+    }());
+  </script>
+</body>
+</html>

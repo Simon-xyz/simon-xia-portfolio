@@ -1,0 +1,12 @@
+# Internal agent skills, upgrade blueprint & verification manifest
+.agents/
+UPGRADE_PLAN.md
+content-verified.json
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
